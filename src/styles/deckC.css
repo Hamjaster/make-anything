@@ -1,0 +1,200 @@
+/* Deck motion and restyle for: ladder, agent loop, sort, tutor, activity + timer, challenge, close. Loaded after deck.css, so rules here win.
+   Rule: base styles are the finished state; keyframes only use `from` (or percentages that end at the base), so thumbnails and reduced motion show the end state. */
+
+.dc-head { margin-bottom: 48px; }
+@keyframes dc-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes dc-fade { from { opacity: 0; } }
+@keyframes dc-stroke { from { stroke-dashoffset: 1; } }
+
+/* ───────── ladder ───────── */
+.dc-stairs { position: relative; height: 560px; }
+.dc-stairs::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-2);
+  transform-origin: 0 50%; animation: mo-draw-x 700ms var(--ease) 250ms both; }
+.dc-stairs ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; height: 100%; }
+.dc-stairs li { position: relative; height: calc(260px + var(--n) * 100px); }
+.dc-riser { position: absolute; inset: 0; border-top: 2px solid var(--accent); border-left: 1px solid var(--line-2);
+  background: linear-gradient(color-mix(in srgb, var(--accent) calc(5% + var(--n) * 5%), transparent), transparent 80%);
+  transform-origin: 50% 100%; animation: dc-grow 600ms var(--ease) both; animation-delay: calc(350ms + var(--n) * 200ms); }
+@keyframes dc-grow { from { transform: scaleY(0); } }
+.dc-step { position: relative; padding: 26px 30px 0; display: flex; flex-direction: column; gap: 10px;
+  animation: dc-in 500ms var(--ease) both; animation-delay: calc(800ms + var(--n) * 200ms); }
+.dc-step h3 { font-size: 42px; letter-spacing: -0.03em; line-height: 1.05; }
+.dc-step p { font-size: 28px; line-height: 1.35; color: var(--muted); }
+.dc-stairs li:last-child h3 { color: var(--accent); }
+/* the marker: wrapper spans the stairs, so translateX(25%) is exactly one step */
+.dc-climb { position: absolute; inset: 0; pointer-events: none; transform: translate(75%, -560px);
+  animation: dc-climb 1300ms ease-in-out 700ms both; }
+.dc-climb b { position: absolute; left: calc(12.5% - 15px); bottom: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 24px var(--accent); }
+.dc-climb b::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0;
+  animation: dc-ping 2.4s ease-out 2.1s infinite; }
+@keyframes dc-ping { 0% { opacity: 0.7; transform: scale(0.6); } 70%, 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes dc-climb {
+  0% { transform: translate(0, -260px); opacity: 0; }
+  14%, 22% { transform: translate(0, -260px); opacity: 1; }
+  31% { transform: translate(12.5%, -410px); }
+  40%, 47% { transform: translate(25%, -360px); }
+  56% { transform: translate(37.5%, -510px); }
+  65%, 72% { transform: translate(50%, -460px); }
+  81% { transform: translate(62.5%, -610px); }
+  90%, 100% { transform: translate(75%, -560px); }
+}
+
+/* ───────── agent ───────── */
+.dc-agent { display: grid; grid-template-columns: 1fr 600px; gap: 90px; align-items: center; height: 100%; }
+.dc-agent .dc-head { margin-bottom: 40px; }
+.dc-agent .dk-sub { font-size: 32px; }
+.dc-tools { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.dc-tools span { padding: 10px 22px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 28px;
+  animation: dc-fly 800ms var(--ease) both; animation-delay: calc(700ms + var(--i) * 90ms); }
+@keyframes dc-fly { from { opacity: 0; transform: translateX(-180px); filter: blur(8px); } }
+.dc-warn { margin-top: 40px; padding-left: 24px; border-left: 2px solid var(--accent); font-size: 28px; line-height: 1.4; color: var(--muted); max-width: 900px; }
+.dc-loop { position: relative; width: 600px; height: 600px; }
+.dc-loop svg { position: absolute; inset: 0; overflow: visible; transform: rotate(-90deg); }
+.dc-loop circle { fill: none; }
+.dc-ring-bg { stroke: var(--line); stroke-width: 1; }
+.dc-ring { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; animation: dc-stroke 1100ms var(--ease) 300ms both; }
+.dc-orbit { position: absolute; inset: 0; animation: dc-orbit 4s linear 1.4s infinite; }
+.dc-orbit b { position: absolute; left: 50%; top: 30px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 18px var(--accent), 0 0 60px color-mix(in srgb, var(--accent) 60%, transparent); animation: mo-pop 500ms var(--ease) 1.2s both; }
+@keyframes dc-orbit { to { transform: rotate(360deg); } }
+.dc-word { position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(calc(var(--n) * 360deg / var(--count))) translateY(-170px) rotate(calc(var(--n) * -360deg / var(--count))); }
+.dc-word i { position: relative; display: block; font: 700 54px/1 var(--display); font-style: normal; letter-spacing: -0.03em; color: var(--muted);
+  animation: mo-blur 700ms var(--ease) both; animation-delay: calc(700ms + var(--n) * 120ms); }
+.dc-word i::after { content: attr(data-w); position: absolute; inset: 0; color: var(--accent); filter: drop-shadow(0 0 16px var(--accent)); opacity: 0;
+  animation: dc-lit 4s linear infinite; animation-delay: calc(1.25s + var(--n) * 1s); }
+@keyframes dc-lit { 0% { opacity: 0; transform: scale(1); } 5% { opacity: 1; transform: scale(1.08); } 28%, 100% { opacity: 0; transform: scale(1); } }
+
+/* ───────── sort ───────── */
+.dc-sort { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.dc-sort li { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 44px; column-gap: 48px; row-gap: 8px; align-items: center;
+  padding: 22px 0 18px; border-bottom: 1px solid var(--line); }
+.dc-scn { font: 600 40px/1.2 var(--display); letter-spacing: -0.02em; }
+.dc-lights { display: flex; gap: 22px; }
+.dc-lights i { position: relative; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--l) 40%, transparent); background: color-mix(in srgb, var(--l) 8%, transparent); }
+.dc-lights b { position: absolute; inset: -2px; border-radius: 50%; background: var(--l);
+  box-shadow: 0 0 22px var(--l), 0 0 70px color-mix(in srgb, var(--l) 55%, transparent);
+  animation: dc-on 520ms var(--ease) both; animation-delay: calc(150ms + var(--r) * 380ms); }
+@keyframes dc-on { from { opacity: 0; transform: scale(0.3); } 55% { opacity: 1; transform: scale(1.3); } }
+.dc-why { grid-column: 1 / -1; font-size: 28px; line-height: 1.4; color: var(--muted); white-space: nowrap;
+  animation: dc-in 500ms var(--ease) both; animation-delay: calc(330ms + var(--r) * 380ms); }
+.dc-why b { margin-right: 12px; color: var(--v); font: 500 22px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ───────── tutor ───────── */
+.dc-tutor { display: grid; grid-template-columns: 1fr 1fr; gap: 0 120px; }
+.dc-chat { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; padding-bottom: 34px; }
+.dc-chat .dk-mini { color: var(--faint); animation: dc-fade 500ms var(--ease) both; animation-delay: calc(450ms + var(--t)); }
+.dc-chat.is-tutor .dk-mini { color: var(--accent); }
+.dc-bubble { padding: 22px 34px; border-radius: 30px 30px 30px 8px; border: 1px solid var(--line-2);
+  font: italic 400 52px/1.15 var(--serif); transform-origin: 0 100%;
+  animation: mo-pop 600ms var(--ease) both; animation-delay: calc(600ms + var(--t)); }
+.dc-chat.is-tutor .dc-bubble { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.dc-reply { position: relative; min-height: 100px; }
+.dc-typing { position: absolute; left: 4px; top: 14px; display: flex; gap: 10px; opacity: 0;
+  animation: dc-typing 800ms linear both; animation-delay: calc(1000ms + var(--t)); }
+.dc-typing i { width: 14px; height: 14px; border-radius: 50%; background: var(--muted); animation: dc-bob 500ms ease-in-out 3 alternate both; animation-delay: calc(1000ms + var(--t)); }
+.dc-typing i:nth-child(2) { animation-delay: calc(1120ms + var(--t)); }
+.dc-typing i:nth-child(3) { animation-delay: calc(1240ms + var(--t)); }
+@keyframes dc-typing { 0% { opacity: 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dc-bob { to { transform: translateY(-10px); } }
+.dc-result { font-size: 38px; line-height: 1.3; letter-spacing: -0.01em; max-width: 720px;
+  animation: dc-in 600ms var(--ease) both; animation-delay: calc(1750ms + var(--t)); }
+.dc-chat.is-answer { opacity: 0.6; animation: dc-dim 1000ms ease both; animation-delay: 2.3s; }
+@keyframes dc-dim { from { opacity: 1; } }
+.dc-chat.is-answer .dc-result { color: var(--muted); }
+.dc-chat.is-tutor .dc-result { color: var(--accent); filter: drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 45%, transparent));
+  animation-name: dc-bright; }
+@keyframes dc-bright { from { opacity: 0; transform: translateY(18px); filter: drop-shadow(0 0 0 transparent); } }
+.dc-underline { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
+  transform-origin: 0 50%; animation: mo-draw-x 800ms var(--ease) both; animation-delay: 2.2s; }
+.dc-tprompt { margin-top: 56px; padding-left: 28px; border-left: 2px solid var(--accent); font: 400 28px/1.5 var(--mono); color: var(--muted); max-width: 1600px;
+  animation: dc-fade 800ms var(--ease) both; animation-delay: 2.5s; }
+
+/* ───────── activity ───────── */
+.dc-activity { display: grid; grid-template-columns: 1fr 520px; gap: 80px; align-items: center; height: 100%; }
+.dc-atitle { display: block; margin: 0 0 32px; font-size: 76px; letter-spacing: -0.05em; line-height: 1; }
+.dc-asteps { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line); }
+.dc-asteps li { display: grid; grid-template-columns: 76px 1fr; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 36px; line-height: 1.3; }
+.dc-n { font: 500 24px/1 var(--mono); color: var(--accent); letter-spacing: 0.06em; }
+.dc-asteps em { margin-left: 16px; font: 500 20px/1 var(--mono); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); vertical-align: 0.3em; }
+.dc-asteps small { display: block; margin-top: 2px; font-size: 28px; color: var(--muted); }
+.dc-asteps.tight li { padding: 9px 0; font-size: 31px; }
+.dc-anote { margin-top: 24px; font-size: 28px; line-height: 1.4; color: var(--faint); max-width: 1000px; }
+.dc-timer { position: relative; width: 520px; height: 520px; display: grid; place-items: center; animation: dc-fade 600ms var(--ease) 300ms both; }
+.dc-timer svg { position: absolute; inset: 0; overflow: visible; transform: rotate(-90deg); }
+.dc-timer circle { fill: none; }
+.dc-track { stroke: var(--line-2); stroke-width: 0.4; }
+.dc-arc { stroke: var(--ink); stroke-width: 0.8; stroke-linecap: round; stroke-dasharray: 100 100;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s; animation: dc-arc-in 1200ms var(--ease) 450ms backwards; }
+@keyframes dc-arc-in { from { stroke-dashoffset: 100; } }
+.dc-clock { font: 300 156px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; transform: translateY(-10px); }
+.dc-hint { position: absolute; bottom: 136px; font: 500 22px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.dc-timer.is-idle .dc-hint { animation: dc-fade 700ms var(--ease) 1.3s both; }
+.dc-timer.is-run .dc-arc { stroke: var(--accent); }
+.dc-timer.is-run .dc-clock { color: var(--accent); }
+.dc-timer.is-paused .dc-clock { color: var(--muted); }
+.dc-timer.is-late .dc-arc, .dc-timer.is-done .dc-arc { stroke: #ff5d5d; }
+.dc-timer.is-late .dc-clock, .dc-timer.is-done .dc-clock { color: #ff5d5d; }
+.dc-timer.is-late .dc-clock { animation: dc-tick 1s var(--ease) both; }
+@keyframes dc-tick { from { transform: translateY(-10px) scale(1.08); filter: drop-shadow(0 0 30px #ff5d5d); } }
+.dc-beat { stroke: #ff5d5d; stroke-width: 1.1; opacity: 0; animation: dc-beat 900ms ease-out both; transform-origin: 50px 50px; }
+@keyframes dc-beat { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.1); } }
+.dc-timer.is-done .dc-track { stroke: #ff5d5d; stroke-width: 1.1; opacity: 0.35; animation: dc-flash 360ms steps(1) 5 both; }
+@keyframes dc-flash { 0% { opacity: 1; } 50% { opacity: 0.1; } }
+
+/* ───────── challenge ───────── */
+.dc-week { position: relative; padding-top: 52px; }
+.dc-weekline { position: absolute; left: 0; right: 0; top: 13px; height: 2px;
+  background: linear-gradient(90deg, var(--m1), var(--m2), var(--m3), var(--m4), var(--m5), var(--m1), var(--m2));
+  transform-origin: 0 50%; animation: mo-draw-x 800ms cubic-bezier(0.5, 0, 0.3, 1) 1.15s both; }
+.dc-week ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 28px; }
+.dc-week li { position: relative; }
+.dc-dot { position: absolute; left: 0; top: -52px; width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: 0 0 20px var(--c);
+  animation: mo-pop 450ms var(--ease) both; animation-delay: calc(1.15s + var(--n) * 110ms); }
+.dc-tile { transform-origin: 50% 0; animation: dc-deal 650ms var(--ease) both; animation-delay: calc(420ms + var(--n) * 110ms); }
+@keyframes dc-deal { from { opacity: 0; transform: perspective(900px) translateY(-40px) rotateX(-75deg); } }
+.dc-tile .dk-num { display: block; color: var(--faint); }
+.dc-daynum { display: block; height: 1em; margin: 6px 0 20px; overflow: hidden; font: 300 120px/1 var(--display); letter-spacing: -0.05em; color: var(--c); }
+.dc-daynum > span { display: flex; flex-direction: column; transform: translateY(calc(var(--k) * -1em));
+  animation: dc-roll 700ms cubic-bezier(0.3, 0, 0.2, 1) both; animation-delay: calc(560ms + var(--n) * 110ms); }
+.dc-daynum i { font-style: normal; height: 1em; }
+@keyframes dc-roll { from { transform: translateY(0); } }
+.dc-tile p { font-size: 28px; line-height: 1.35; }
+
+/* ───────── close ───────── */
+.dc-close { position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; gap: 40px 80px; height: 100%; align-items: center; }
+.dc-aurora { position: absolute; inset: -104px -120px -120px; z-index: -1; overflow: hidden; animation: dc-fade 1.6s ease both; }
+.dc-aurora i { position: absolute; width: 1100px; height: 800px; border-radius: 50%; opacity: 0.24; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  left: calc(-10% + var(--n) * 20%); top: calc(10% + (var(--n) - 2) * (var(--n) - 2) * 9%);
+  animation: dc-aurora calc(16s + var(--n) * 3s) ease-in-out infinite alternate; animation-delay: calc(var(--n) * -4s); }
+@keyframes dc-aurora { from { transform: translate(-6%, 8%) scale(0.9); } to { transform: translate(8%, -10%) scale(1.15); } }
+.dc-big { align-self: end; display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.dc-outline { display: block; width: 1060px; height: auto; overflow: visible; margin-bottom: -36px; }
+.dc-outline text, .dc-outline mask text { font: 800 250px/1 var(--display); letter-spacing: -0.015em; dominant-baseline: text-before-edge;
+  fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; animation: dc-write 1600ms cubic-bezier(0.5, 0, 0.3, 1) 200ms both; }
+/* mask copy: same font, no stroke, never animated */
+.dc-outline mask text { stroke: none; fill: #000; animation: none; }
+@keyframes dc-write { from { stroke-dasharray: 1400; stroke-dashoffset: 1400; } to { stroke-dasharray: 1400; stroke-dashoffset: 0; } }
+.dc-slam { display: block; font: 800 272px/0.86 var(--display); letter-spacing: -0.06em; color: var(--ink); transform-origin: 30% 60%;
+  animation: dc-slam 520ms cubic-bezier(0.3, 0, 0.3, 1) 1.15s both; }
+@keyframes dc-slam { 0% { opacity: 0; transform: scale(2.4); filter: blur(14px); } 70% { opacity: 1; transform: scale(0.96); filter: blur(0); } }
+.dc-qrs { display: flex; gap: 40px; align-self: end; }
+.dc-qrs figure { margin: 0; text-align: center; }
+.dc-qrwrap { position: relative; }
+.dc-qr { padding: 18px; background: #fff; border-radius: 24px; line-height: 0;
+  animation: dc-reveal 900ms linear both; animation-delay: calc(1.5s + var(--q) * 300ms); }
+@keyframes dc-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.dc-scan { position: absolute; left: -14px; right: -14px; top: 0; height: 4px; border-radius: 4px; background: var(--accent);
+  box-shadow: 0 0 18px var(--accent), 0 0 44px var(--accent); opacity: 0;
+  animation: dc-scan 900ms linear forwards; animation-delay: calc(1.5s + var(--q) * 300ms); }
+@keyframes dc-scan { 0% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(294px); } 100% { opacity: 0; transform: translateY(294px); } }
+.dc-qrs figcaption { margin-top: 20px; font: 500 22px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  animation: dc-fade 600ms ease 2.2s both; }
+.dc-hash { grid-column: 1 / -1; font: 500 44px/1 var(--mono); color: var(--accent); animation: dc-in 800ms var(--ease) 2.4s both; }
+
+/* <Words> puts the space inside each inline-block word, where it collapses; keep it on these slides */
+:is(.dk-ladder-slide, .dk-agent-slide, .dk-sort-slide, .dk-tutor-slide, .dk-activity-slide, .dk-challenge-slide) .mo-word { white-space: pre; }
+.dc-timer.is-done .dc-arc { opacity: 0; }

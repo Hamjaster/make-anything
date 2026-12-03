@@ -1,0 +1,48 @@
+/* Deck motion system. One easing, one stagger step, transform and opacity only so projectors stay smooth.
+   Every entrance takes its order from --i (an integer) and plays once when the slide mounts. */
+.dk { --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --step: 70ms; --dur: 700ms; }
+
+/* entrances: add the class and set style={{ '--i': n }} */
+.mo-rise, .mo-fade, .mo-pop, .mo-left, .mo-draw-x, .mo-draw-y, .mo-wipe, .mo-blur { animation: var(--dur) var(--ease) both; animation-delay: calc(120ms + var(--i, 0) * var(--step)); }
+.mo-rise { animation-name: mo-rise; }      /* default for blocks of text and cards */
+.mo-fade { animation-name: mo-fade; }      /* quiet labels, footers */
+.mo-pop { animation-name: mo-pop; }        /* badges, dots, numbers */
+.mo-left { animation-name: mo-left; }      /* list rows */
+.mo-blur { animation-name: mo-blur; }      /* one hero element per slide at most */
+.mo-draw-x { animation-name: mo-draw-x; transform-origin: 0 50%; }   /* rules, bars, connectors */
+.mo-draw-y { animation-name: mo-draw-y; transform-origin: 50% 0; }
+.mo-wipe { animation-name: mo-wipe; }      /* highlight boxes, pills revealing left to right */
+@keyframes mo-rise { from { opacity: 0; transform: translateY(34px); } }
+@keyframes mo-fade { from { opacity: 0; } }
+@keyframes mo-pop { from { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.06); } }
+@keyframes mo-left { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes mo-blur { from { opacity: 0; filter: blur(18px); transform: scale(1.04); } }
+@keyframes mo-draw-x { from { transform: scaleX(0); } }
+@keyframes mo-draw-y { from { transform: scaleY(0); } }
+@keyframes mo-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* <Words>: each word slides up from behind its own mask */
+/* pre: the trailing space lives inside the inline-block and would otherwise collapse */
+.mo-word { white-space: pre; display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.mo-word > span { display: inline-block; animation: mo-word 800ms var(--ease) both; animation-delay: calc(100ms + var(--i, 0) * 55ms); }
+@keyframes mo-word { from { transform: translateY(110%); } }
+
+/* SVG strokes that draw themselves: set pathLength="1" on the shape */
+.mo-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mo-stroke 1200ms var(--ease) forwards; animation-delay: calc(150ms + var(--i, 0) * var(--step)); }
+@keyframes mo-stroke { to { stroke-dashoffset: 0; } }
+
+/* build steps: elements revealed by the next key press animate in when they mount; use .mo-rise on them */
+
+/* slide change: the stage content cross-fades, direction set by the shell */
+.dk-slide { animation: mo-slide-in 520ms var(--ease) both; }
+.dk[data-dir="back"] .dk-slide { animation-name: mo-slide-back; }
+@keyframes mo-slide-in { from { opacity: 0; transform: translateX(48px); } }
+@keyframes mo-slide-back { from { opacity: 0; transform: translateX(-48px); } }
+/* deck.css animated the whole body up; entrances are per element now */
+.dk-body { animation: none; }
+
+/* thumbnails and reduced motion: show the end state */
+.dk-thumb .dk-slide { animation: none !important; text-align: left; }  /* thumbs sit in a <button>, which centres text */
+@media (prefers-reduced-motion: reduce) {
+  .dk *, .dk *::before, .dk *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

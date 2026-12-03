@@ -1,0 +1,63 @@
+/* Module 02 · Prompting */
+
+.pr-intern { margin-top: clamp(28px, 4vw, 44px); max-width: 46ch; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.45; color: var(--muted); }
+
+/* CRAFT */
+.pr-craft-head .sub-k { margin-bottom: 12px; }
+.pr-craft-title { display: flex; flex-wrap: wrap; font: 800 clamp(64px, 14vw, 180px)/0.9 var(--display); letter-spacing: 0.04em; }
+.pr-craft-title .dot { color: var(--accent); margin-right: 0.08em; }
+.pr-craft-head p { margin-top: 16px; max-width: 62ch; }
+.pr-craft { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: 32px; }
+.pr-rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.pr-rows li { border-bottom: 1px solid var(--line); }
+.pr-row { display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; align-items: baseline; width: 100%; min-height: 56px; padding: 14px 10px; border: 0; background: none; text-align: left; border-radius: 12px; transition: background 0.2s; }
+.pr-row:hover, .pr-row.on { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.pr-row-l { grid-row: span 2; font: 800 44px/1 var(--display); color: transparent; -webkit-text-stroke: 1.2px var(--accent); transition: color 0.2s; }
+.pr-row.on .pr-row-l { color: var(--accent); }
+.pr-row-t { font: 700 22px/1.2 var(--display); letter-spacing: -0.02em; color: var(--muted); transition: color 0.2s; }
+.pr-row.on .pr-row-t { color: var(--ink); }
+.pr-row-d { color: var(--faint); font-size: 15px; margin-top: 2px; transition: color 0.2s; }
+.pr-row.on .pr-row-d { color: var(--muted); }
+
+.pr-preview { position: sticky; top: 100px; border-radius: 24px; padding: clamp(20px, 3vw, 30px); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 18%, var(--bg-2)), var(--bg-2) 70%); }
+.pr-preview-body { display: grid; gap: 4px; margin-top: 16px; }
+.pr-preview-body p { padding: 10px 12px; border-radius: 10px; border-left: 2px solid transparent; font-size: 16px; line-height: 1.5; color: var(--faint); opacity: 0.55; transition: opacity 0.25s, color 0.25s, background 0.25s, border-color 0.25s; }
+.pr-preview-body p.on { opacity: 1; color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); border-left-color: var(--accent); }
+.pr-tag { display: block; margin-bottom: 2px; color: var(--faint); }
+.pr-preview-body p.on .pr-tag { color: var(--accent); }
+.pr-by { margin-top: 16px; font-size: 13.5px; color: var(--faint); }
+
+/* flips: the CRAFT side is long */
+.pr-flips .flip-card { min-height: 330px; }
+
+/* builder */
+.pr-builder { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: stretch; }
+.pr-fields { display: grid; gap: 14px; align-content: start; }
+.pr-fields textarea { min-height: 76px; }
+.pr-out pre mark { background: none; color: var(--faint); border-bottom: 1.5px dashed var(--faint); transition: color 0.2s; }
+.pr-out pre mark.filled { color: var(--ink); border-bottom: 1.5px solid var(--accent); }
+.pr-out .ghost-btn.small { min-height: 40px; }
+
+/* follow-ups */
+.pr-follow { list-style: none; padding: 0; display: grid; gap: 8px; }
+.pr-follow li { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px 14px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }
+.pr-follow-n { color: var(--accent); }
+.pr-follow-t { font-size: 17px; }
+.pr-follow .copy-btn { min-height: 40px; }
+
+/* power moves */
+.pr-move { height: 100%; border-radius: 22px; }
+.pr-move-n { display: block; font: 800 64px/1 var(--display); letter-spacing: -0.05em; color: var(--accent); margin-bottom: 14px; }
+
+@media (max-width: 860px) {
+  .pr-craft, .pr-builder { grid-template-columns: 1fr; }
+  .pr-preview { position: static; }
+}
+@media (max-width: 560px) {
+  .pr-row { grid-template-columns: 44px 1fr; }
+  .pr-row-l { font-size: 36px; }
+  .pr-flips .flip-card { min-height: 300px; }
+  .pr-follow li { grid-template-columns: 1fr auto; padding: 14px; }
+  .pr-follow-n { grid-column: 1 / -1; }
+}

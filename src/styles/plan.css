@@ -1,0 +1,63 @@
+/* Run-of-show page. Matches the Be Findable plan: one column, time on the left, cards on the right. */
+.pl { width: min(904px, 100% - 2 * var(--gutter)); margin: 0 auto; padding: 40px 0 120px; }
+.pl-k, .pl-meta, .pl-back, .pl-mins, .pl-bar span { font: 500 11px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+
+.pl-top { display: grid; grid-template-columns: 73px 1fr auto; gap: 0; align-items: start; }
+.pl-back { margin-top: 8px; color: var(--muted); text-decoration: none; }
+.pl-back:hover { color: var(--ink); }
+.pl-meta { margin-top: 8px; color: var(--faint); }
+.pl-titles h1 { margin-top: 14px; font-size: clamp(44px, 7vw, 72px); letter-spacing: -0.05em; line-height: 1; }
+.pl-titles p { margin-top: 14px; color: var(--muted); }
+.pl-deck { padding: 12px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 600 15px/1 var(--sans); text-decoration: none; white-space: nowrap; transition: transform 0.2s; }
+.pl-deck:hover { transform: translateY(-2px); }
+
+.pl-bar { display: flex; gap: 4px; margin: 44px 0 0; padding-bottom: 38px; border-bottom: 1px solid var(--line); }
+.pl-bar div { min-width: 0; }
+.pl-bar i { display: block; height: 8px; border-radius: 99px; background: var(--c); }
+.pl-bar span { display: block; margin-top: 8px; color: var(--faint); letter-spacing: 0.06em; }
+
+.pl-row { display: grid; grid-template-columns: 134px 1fr; gap: 0; padding: 36px 0; border-bottom: 1px solid var(--line); }
+.pl-time { font: 700 34px/1 var(--display); letter-spacing: -0.03em; color: var(--c); }
+.pl-mins { margin-top: 16px; color: var(--faint); }
+.pl-what h2 { display: flex; align-items: center; gap: 12px; font-size: 28px; letter-spacing: -0.03em; }
+.pl-n { font: 600 12px/1 var(--mono); padding: 5px 6px; border: 1.5px solid var(--c); border-radius: 6px; color: var(--c); letter-spacing: 0.05em; }
+.pl-detail { margin-top: 18px; color: var(--muted); }
+.pl-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.pl-cards > div { padding: 20px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--panel); }
+.pl-k { color: var(--c, var(--faint)); }
+.pl-row:not(:has(.pl-n)) .pl-k { color: var(--faint); }
+.pl-cards p { margin-top: 10px; }
+.pl-say { margin-top: 22px; padding: 22px 22px 22px 20px; border-left: 3px solid var(--c); border-radius: 0 14px 14px 0; background: color-mix(in srgb, var(--c) 6%, transparent); }
+.pl-say ol { margin-top: 14px; padding-left: 1.6em; display: grid; gap: 12px; font-size: 18px; line-height: 1.55; }
+.pl-say li::marker { font: 500 13px var(--mono); color: var(--c); }
+
+.pl-extra { margin-top: 56px; }
+.pl-extra h3 { font-size: 28px; letter-spacing: -0.03em; margin-bottom: 18px; }
+.pl-extra p { color: var(--muted); }
+.pl-check { list-style: none; padding: 0; display: grid; gap: 8px; }
+.pl-check label { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+.pl-check input { flex: none; margin-top: 4px; width: 18px; height: 18px; accent-color: var(--m3); }
+.pl-check input:checked + span { color: var(--faint); text-decoration: line-through; }
+.pl-keys { font: 400 15px/1.6 var(--mono); }
+
+@media (max-width: 700px) {
+  .pl-top { grid-template-columns: 1fr auto; }
+  .pl-titles { grid-row: 2; grid-column: 1 / -1; }
+  .pl-row { grid-template-columns: 1fr; gap: 14px; }
+  .pl-when { display: flex; align-items: baseline; gap: 14px; }
+  .pl-mins { margin-top: 0; }
+  .pl-cards { grid-template-columns: 1fr; }
+  .pl-bar span { display: none; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .pl { --ink: #000; --muted: #222; --faint: #555; --line: #ccc; --line-2: #bbb; --panel: transparent; width: 100%; padding: 0; color: #000; }
+  .pl-back, .pl-deck { display: none; }
+  .pl-top { grid-template-columns: 1fr; }
+  .pl-row, .pl-extra { break-inside: avoid; page-break-inside: avoid; }
+  .pl-bar i, .pl-say, .pl-cards > div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pl-say { background: none; }
+  .pl-say ol { font-size: 11pt; }
+}
