@@ -377,7 +377,7 @@ export function Urdu() {
           </div>
           <span className="dd-hint">P play / pause{state !== 'idle' && state !== 'error' ? ` · ${audioLabel(state)}` : ''}</span>
         </div>
-        <p className="dd-urdu-text mo-blur" style={{ '--i': start + 7 }} dir="rtl" lang="ur">{u.sample.text}</p>
+        {u.sample.text && <p className="dd-urdu-text mo-blur" style={{ '--i': start + 7 }} dir="rtl" lang="ur">{u.sample.text}</p>}
       </div>
     </div>
   )

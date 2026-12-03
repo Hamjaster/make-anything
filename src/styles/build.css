@@ -114,3 +114,24 @@
   .bd-follow .copy-btn { align-self: flex-end; }
 }
 .bd-builder .copy-btn, .bd-builder .ghost-btn, .bd-form .chip { min-height: 42px; }
+
+/* showcase of real AI-built apps */
+.bd-show { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bd-app { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; color: inherit; text-decoration: none; transition: transform .25s ease, border-color .25s ease; }
+.bd-app:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.bd-app-art { aspect-ratio: 16 / 10; background: #0b0b10; overflow: hidden; display: flex; }
+.bd-app-art img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.bd-app-phones { justify-content: center; align-items: flex-start; gap: 14px; padding: 18px 18px 0; background: radial-gradient(400px 200px at 50% 0, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), #0b0b10; }
+.bd-app-phones img { width: 36%; height: auto; border-radius: 14px 14px 0 0; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.bd-app-body { padding: 20px 22px 22px; display: grid; gap: 10px; flex: 1; align-content: start; }
+.bd-app-head { display: flex; align-items: center; gap: 10px; }
+.bd-app-head h4 { font-size: 22px; letter-spacing: -0.02em; margin: 0; flex: 1; }
+.bd-app-icon { width: 30px; height: 30px; border-radius: 8px; }
+.bd-app-go { color: var(--accent); font-size: 18px; }
+.bd-app-body p { color: var(--muted); font-size: 15px; margin: 0; }
+.bd-app-money { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.bd-app-money strong { font-size: 24px; color: var(--accent); letter-spacing: -0.02em; }
+.bd-app-money span, .bd-app-meta { font: 11.5px var(--mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.bd-app-meta { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+@media (max-width: 980px) { .bd-show { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .bd-show { grid-template-columns: 1fr; } }

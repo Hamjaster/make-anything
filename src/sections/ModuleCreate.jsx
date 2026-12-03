@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CREATE, MODULES } from '../content'
 import { VOICE, URDU, SPAGHETTI } from '../deckExtra'
-import { CopyButton, Reveal, Module, SubHead, Statement } from '../ui'
+import { Reveal, Module, SubHead, Statement } from '../ui'
 import '../styles/create.css'
 
 // ── 1. mediums, each with real AI-made samples ──
@@ -16,12 +16,12 @@ const SAMPLES = {
     { src: './media/ia-43.webp', by: 'Reem Hammoud1' },
   ],
   video: [
-    { src: './media/ia-30.mp4', poster: './media/ia-30-poster.jpg', by: 'ai_with_shah' },
-    { src: './media/ia-40.mp4', poster: './media/ia-40-poster.jpg', by: 'syedabuthahir6' },
-    { src: './media/ia-37.mp4', poster: './media/ia-37-poster.jpg', by: 'amcurry3tx' },
-    { src: './media/ia-18.mp4', poster: './media/ia-18-poster.jpg', by: '朱jacksen' },
+    { id: 'sF9SexIUUk8', by: 'Seedance 2.5 in 4K · BytePlus' },
+    { id: 'ogWl77i4lFI', by: 'Seedance 2.5 · Aivoxy' },
+    { id: 'Ric_xmL_-gE', by: 'One prompt, zero cameras · Aivoxy' },
+    { id: '5ymQgaSP03Q', by: 'Seedance 2.5, built for the big screen · BytePlus' },
   ],
-  voice: [{ label: URDU.sample.label, src: URDU.sample.src, answer: URDU.sample.text, rtl: true }, ...VOICE.tracks],
+  voice: [...URDU.samples, ...VOICE.tracks],
   music: [
     { id: '1862ad59-8264-43ff-97b3-a95161598ef7', t: 'Mani La Nga' },
     { id: '29817a02-e552-4f0a-94ab-a48d3699b4b5', t: 'Leaving me' },
@@ -38,7 +38,12 @@ function Samples({ id }) {
   )
   if (id === 'video') return (
     <div className="cr-samples cr-s-video">
-      {list.map((s) => <figure key={s.src}><video src={s.src} poster={s.poster} controls preload="none" playsInline /><figcaption>@{s.by} · {IA}</figcaption></figure>)}
+      {list.map((s) => (
+        <figure key={s.id}>
+          <iframe src={`https://www.youtube-nocookie.com/embed/${s.id}?rel=0`} title={s.by} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+          <figcaption>{s.by}</figcaption>
+        </figure>
+      ))}
     </div>
   )
   if (id === 'voice') return (
@@ -47,7 +52,7 @@ function Samples({ id }) {
         <div key={s.src} className="cr-clip">
           <strong>{s.label}</strong>
           <audio src={s.src} controls preload="none" />
-          <span className="muted" dir={s.rtl ? 'rtl' : undefined}>{s.answer}</span>
+          <span className="muted">{s.answer}</span>
         </div>
       ))}
     </div>
@@ -111,80 +116,6 @@ function Spaghetti() {
   )
 }
 
-// ── 3. image prompt anatomy ──
-// Layer order matches CREATE.image.parts: subject, setting, style, lighting, composition, format.
-function Picture({ act }) {
-  const l = (i) => `cr-l ${act === i ? 'on' : ''}`
-  return (
-    <svg viewBox="0 0 200 250" className={`cr-pic ${act != null ? 'has' : ''}`} aria-hidden="true">
-      <defs>
-        <linearGradient id="cr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#12131c" /><stop offset="1" stopColor="#2a2a1c" /></linearGradient>
-        <radialGradient id="cr-glow"><stop offset="0" stopColor="currentColor" stopOpacity=".55" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></radialGradient>
-      </defs>
-      <rect width="200" height="250" rx="10" fill="url(#cr-sky)" />
-      <g className={l(3)}><circle cx="48" cy="150" r="60" fill="url(#cr-glow)" /><circle cx="48" cy="150" r="14" fill="currentColor" /></g>
-      <g className={l(1)}>
-        <path d="M0 168 Q40 132 82 156 T160 140 T200 150 V250 H0 Z" fill="currentColor" fillOpacity=".18" />
-        <path d="M0 184 Q60 160 120 178 T200 170 V250 H0 Z" fill="currentColor" fillOpacity=".3" />
-        <rect x="0" y="206" width="200" height="44" fill="#0b0b10" /><rect x="0" y="204" width="200" height="4" fill="currentColor" />
-      </g>
-      <g className={l(0)} fill="currentColor">
-        <circle cx="122" cy="128" r="9" />
-        <path d="M108 206 L110 150 Q122 140 134 150 L136 206 Z" />
-        <rect x="136" y="160" width="7" height="10" rx="1.5" />
-      </g>
-      <g className={l(4)} fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M94 112 h-8 v10 M150 112 h8 v10 M94 214 h-8 v-10 M150 214 h8 v-10" />
-      </g>
-      <g className={l(2)} fill="currentColor">
-        {[20, 50, 80, 110, 140, 170, 200, 230].map((y) => <g key={y}><rect x="3" y={y - 5} width="5" height="8" rx="1" /><rect x="192" y={y - 5} width="5" height="8" rx="1" /></g>)}
-      </g>
-      <g className={l(5)}>
-        <rect x="40" y="24" width="120" height="10" rx="3" fill="currentColor" fillOpacity=".7" />
-        <rect x="60" y="42" width="80" height="6" rx="3" fill="currentColor" fillOpacity=".4" />
-        <rect x="1" y="1" width="198" height="248" rx="9" fill="none" stroke="currentColor" strokeDasharray="5 5" />
-      </g>
-    </svg>
-  )
-}
-
-function Anatomy() {
-  const { image } = CREATE
-  const [act, setAct] = useState(null)
-  const on = (i) => ({ onMouseEnter: () => setAct(i), onFocus: () => setAct(i), onClick: () => setAct(i) })
-  return (
-    <div>
-      <SubHead k={image.k} title={image.title} sub={image.sub} />
-      <Reveal className="cr-anat" onMouseLeave={() => setAct(null)}>
-        <ol className="cr-parts">
-          {image.parts.map((p, i) => (
-            <li key={p.t}>
-              <button type="button" className={`cr-part ${act === i ? 'on' : ''}`} aria-pressed={act === i} {...on(i)}>
-                <span className="cr-part-n">{i + 1}</span>
-                <span><strong>{p.t}</strong><span className="muted">{p.d}</span></span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="cr-anat-right">
-          <Picture act={act} />
-          <div className={`cr-prompt ${act != null ? 'has' : ''}`}>
-            <div className="cr-prompt-head"><span className="sub-k">Prompt</span><CopyButton text={image.parts.map((p) => p.ex).join(', ') + '.'} /></div>
-            <p>
-              {image.parts.map((p, i) => (
-                <span key={p.t}>
-                  <span className={`cr-seg ${act === i ? 'on' : ''}`} onMouseEnter={() => setAct(i)} onClick={() => setAct(i)}>{p.ex}</span>
-                  {i < image.parts.length - 1 ? ', ' : '.'}
-                </span>
-              ))}
-            </p>
-          </div>
-        </div>
-      </Reveal>
-    </div>
-  )
-}
-
 // ── 4. the code insight ──
 function Code() {
   const { code } = CREATE
@@ -224,7 +155,6 @@ export default function ModuleCreate() {
       <Statement lines={CREATE.statement} />
       <Mediums />
       <Spaghetti />
-      <Anatomy />
       <Code />
       <Rules />
     </Module>

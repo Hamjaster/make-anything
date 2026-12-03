@@ -74,12 +74,18 @@ export const URDU = {
     { k: 'Made in Pakistan', t: 'Uplift AI', d: 'A Pakistani startup built for Urdu, with Sindhi, Balochi and regional voices recorded in Karachi, Lahore, Quetta and Islamabad. Khan Academy used it to dub about 2,500 Urdu videos.' },
     { k: 'Close to home', t: 'A speech from jail', d: 'In December 2023 PTI played a speech in Imran Khan’s cloned voice, written from notes he sent from prison and labelled as AI. More than 4.5 million people watched.' },
   ],
-  // Filled by the generated sample in public/media when present.
-  sample: { label: 'Urdu line, generated for this deck', src: './media/urdu-voice.mp3', text: 'السلام علیکم۔ میں ایک مصنوعی آواز ہوں۔ یہ جملہ کسی انسان نے نہیں بولا۔' },
+  // Uplift AI's own public voice previews (upliftai.org/text-to-speech/urdu), saved in public/media.
+  sample: { label: 'Cricket commentator · Uplift AI voice', src: './media/uplift-cricket.mp3' },
+  samples: [
+    { label: 'Cricket commentator', src: './media/uplift-cricket.mp3', answer: 'AI. Urdu voice by Uplift AI, built in Pakistan.' },
+    { label: 'Street vendor', src: './media/uplift-vendor.mp3', answer: 'AI. The thela-wala never existed.' },
+    { label: 'Documentary narrator', src: './media/uplift-narrator.mp3', answer: 'AI. Uplift AI narration voice.' },
+    { label: 'Prime time news anchor', src: './media/uplift-anchor.mp3', answer: 'AI. Uplift AI news voice.' },
+  ],
   notes: [
     'And it is not only English. The newest voice models speak Urdu, and one of the best Urdu voice companies, Uplift AI, is Pakistani. Khan Academy used it to dub about two and a half thousand lessons into Urdu.',
     'You have probably already heard an AI voice in Pakistani politics: the 2023 speech in Imran Khan’s cloned voice, made from notes he sent from jail and labelled as AI.',
-    'Listen to this Urdu line. Nobody recorded it. I typed it.',
+    'Listen to this Urdu cricket commentary. No commentator ever said these words. A model built in Pakistan generated them.',
   ],
 }
 
@@ -173,6 +179,21 @@ export const HARNESS = {
     'The model is the brain. It predicts text and that is all. It cannot open a file. The harness is the body around it: it gives the brain hands, your files, a terminal, and a loop so it can try, look and try again.',
     'Claude is a model. Claude Code is a harness. GPT is a model. Codex is a harness. Put a great brain in a good body and it can build a whole project while you watch.',
     'What does a coding agent actually do? It reads the project, writes the code, runs it, reads the error, fixes it and runs it again. That loop is what built this website.',
+  ],
+}
+
+// Site showcase for module four. Images are the apps' own store art or home pages; money figures say who reported them.
+export const SHOWCASE = {
+  k: 'Built with AI, earning money',
+  title: 'Real apps. Real users. Built by people your age.',
+  sub: 'None of these teams wrote the code the old way. Each card says who reported the number, so trust the sourced ones more.',
+  items: [
+    { app: 'Quicktables', what: 'Turns messy data into clean tables. Built on Lovable in two months.', who: 'Two 20-year-olds, Sweden', money: '$120k in sales', src: 'Reported by Forbes', tool: 'Lovable', url: 'https://quicktables.info/', wide: './media/app-quicktables.png' },
+    { app: 'Vugola', what: 'An AI video editor for creators. About 130,000 users.', who: 'Vadim Strizheus, 19', money: '$11.2k a month', src: 'Self-reported', tool: 'Lovable, then coding agents', url: 'https://www.vugolaai.com/', wide: './media/app-vugola.jpg' },
+    { app: 'ToneAdapt', what: 'Matches any song’s guitar tone to the gear you own.', who: 'Kyan Santiago-Calling, 21', money: 'About $25k a month', src: 'Self-reported', tool: 'Cursor and Claude', url: 'https://toneadapt.com/', wide: './media/app-toneadapt.jpg' },
+    { app: 'Wrestle AI', what: 'Films your wrestling and coaches you. 4.8 stars from 2,900 ratings.', who: 'George Lampropoulos, 18', money: '$23k a month', src: 'Self-reported, via Rork', tool: 'Rork and ChatGPT', url: 'https://apps.apple.com/us/app/wrestle-ai/id6751189075', icon: './media/app-wrestle-icon.jpg', shots: ['./media/app-wrestle-1.jpg', './media/app-wrestle-2.jpg'] },
+    { app: 'Rewired', what: 'Locks your apps until you finish a habit. 4.8 stars from 1,400 ratings.', who: 'Nick, 17', money: '$6,000 so far', src: 'Reported by Rork', tool: 'Rork and Claude Code', url: 'https://apps.apple.com/us/app/rewired-screen-time-blocker/id6757408525', icon: './media/app-rewired-icon.jpg', shots: ['./media/app-rewired-1.jpg', './media/app-rewired-2.jpg'] },
+    { app: 'Hockey AI', what: 'Two brothers built an analyzer for their own sport.', who: 'Eli, 14, and Harris, 17', money: '$555 a month', src: 'Self-reported, via Rork', tool: 'Rork', url: 'https://apps.apple.com/us/app/hockey-ai-analyzer/id6756755012', icon: './media/app-hockey-icon.jpg', shots: ['./media/app-hockey-1.jpg', './media/app-hockey-2.jpg'] },
   ],
 }
 

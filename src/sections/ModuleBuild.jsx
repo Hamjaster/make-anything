@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BUILD, MODULES } from '../content.js'
 import { Module, Statement, SubHead, Reveal, Activity, Field, Chips, PromptOut, CopyButton, useLocal, fill, withFallback } from '../ui.jsx'
+import { SHOWCASE } from '../deckExtra.js'
 import '../styles/build.css'
 
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -82,12 +83,42 @@ function AgentLoop() {
 
 
 
+// Real apps built with AI tools that earn money, with their own art.
+function Showcase() {
+  const s = SHOWCASE
+  return (
+    <div>
+      <SubHead k={s.k} title={s.title} sub={s.sub} />
+      <div className="bd-show">
+        {s.items.map((a, i) => (
+          <Reveal as="a" key={a.app} delay={(i % 3) * 80} className="bd-app" href={a.url} target="_blank" rel="noreferrer">
+            <div className={`bd-app-art ${a.wide ? '' : 'bd-app-phones'}`}>
+              {a.wide ? <img src={a.wide} alt={`${a.app} home page`} loading="lazy" /> : a.shots.map((x) => <img key={x} src={x} alt={`${a.app} screenshot`} loading="lazy" />)}
+            </div>
+            <div className="bd-app-body">
+              <div className="bd-app-head">
+                {a.icon && <img className="bd-app-icon" src={a.icon} alt="" />}
+                <h4>{a.app}</h4>
+                <span className="bd-app-go" aria-hidden="true">↗</span>
+              </div>
+              <p>{a.what}</p>
+              <div className="bd-app-money"><strong>{a.money}</strong><span>{a.src}</span></div>
+              <div className="bd-app-meta"><span>{a.who}</span><span>Built with {a.tool}</span></div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function ModuleBuild() {
   return (
     <Module module={MODULES.find((m) => m.id === 'build')}>
       <Statement lines={BUILD.statement} />
       <Ladder />
       <AgentLoop />
+      <Showcase />
       <Reveal className="bd-rules">
         <div className="sub-k">Rules</div>
         <h3>{BUILD.rules.title}</h3>
