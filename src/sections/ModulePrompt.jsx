@@ -43,39 +43,6 @@ function Craft({ data }) {
   )
 }
 
-function Builder({ data }) {
-  const [values, setValues] = useLocal('prompt-builder', {})
-  const text = fill(data.template, withFallback(data.fields, values))
-  // Same template, split so typed slots and placeholder slots can look different.
-  const parts = data.template.split(/\{(\w+)\}/)
-  const ph = Object.fromEntries(data.fields.map((f) => [f.id, f.ph]))
-  return (
-    <div>
-      <SubHead k={data.k} title={data.title} sub={data.sub} />
-      <Reveal className="pr-builder">
-        <div className="pr-fields">
-          {data.fields.map((f) => (
-            <Field key={f.id} label={f.label} placeholder={f.ph} multiline value={values[f.id]}
-              onChange={(v) => setValues((o) => ({ ...o, [f.id]: v }))} />
-          ))}
-        </div>
-        <div className="prompt-out pr-out">
-          <div className="prompt-out-head"><span className="sub-k">Your prompt</span><CopyButton text={text} label={data.copy} /></div>
-          <pre>
-            {parts.map((s, i) => {
-              if (i % 2 === 0) return s
-              const typed = (values[s] || '').trim()
-              return <mark key={i} className={typed ? 'filled' : ''}>{typed || ph[s]}</mark>
-            })}
-          </pre>
-          <div className="prompt-out-foot">
-            {data.open.map((o) => <a key={o.url} className="ghost-btn small" href={o.url} target="_blank" rel="noreferrer">{o.label}</a>)}
-          </div>
-        </div>
-      </Reveal>
-    </div>
-  )
-}
 
 export default function ModulePrompt() {
   const p = PROMPT
@@ -95,7 +62,6 @@ export default function ModulePrompt() {
         </div>
       </div>
 
-      <Builder data={p.builder} />
 
       <div>
         <SubHead k={p.followups.k} title={p.followups.title} sub={p.followups.sub} />

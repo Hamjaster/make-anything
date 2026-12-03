@@ -167,3 +167,22 @@ svg.cr-glyph, .cr-g-video svg { fill: none; stroke: currentColor; stroke-width: 
 @media (prefers-reduced-motion: reduce) {
   .cr-sun, .cr-scan, .cr-bars i, .cr-arrow, .cr-panel { animation: none !important; }
 }
+
+/* samples inside the medium tabs, and the spaghetti before/after */
+.cr-panel { grid-template-columns: 1fr; align-items: start; }
+.cr-samples { display: grid; gap: 12px; }
+.cr-samples figure, .cr-spag figure { margin: 0; }
+.cr-samples figcaption { font: 12px var(--mono, monospace); color: var(--muted, #8a8a96); margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-s-image { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cr-s-video { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cr-s-image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
+.cr-s-video video, .cr-spag iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; display: block; background: #000; }
+.cr-clip { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(200px, 2fr) 2fr; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.cr-clip audio { width: 100%; height: 36px; }
+.cr-s-music iframe { width: 100%; height: 240px; border: 0; border-radius: 12px; }
+.cr-spag { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cr-spag figcaption { display: grid; gap: 2px; margin-top: 10px; }
+@media (max-width: 720px) {
+  .cr-s-image { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cr-s-video, .cr-spag, .cr-clip { grid-template-columns: 1fr; }
+}

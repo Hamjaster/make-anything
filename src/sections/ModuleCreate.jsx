@@ -1,27 +1,60 @@
 import { useState } from 'react'
 import { CREATE, MODULES } from '../content'
-import { useLocal, fill, withFallback, CopyButton, Reveal, Module, SubHead, Statement, Field, Chips, Activity, PromptOut } from '../ui'
+import { VOICE, URDU, SPAGHETTI } from '../deckExtra'
+import { CopyButton, Reveal, Module, SubHead, Statement } from '../ui'
 import '../styles/create.css'
 
-// ── 1. mediums ──
-function Glyph({ id }) {
+// ── 1. mediums, each with real AI-made samples ──
+const IA = 'ImagineArt community'
+const SAMPLES = {
+  image: [
+    { src: './media/ia-2.webp', by: 'silvanusrickychristian' },
+    { src: './media/ia-12.webp', by: 'rubbiahussain' },
+    { src: './media/ia-31.webp', by: 'patriciaesser' },
+    { src: './media/ia-32.webp', by: 'carlosadalbertod’jesusmolina' },
+    { src: './media/ia-42.webp', by: 'minouche.hijkoop' },
+    { src: './media/ia-43.webp', by: 'Reem Hammoud1' },
+  ],
+  video: [
+    { src: './media/ia-30.mp4', poster: './media/ia-30-poster.jpg', by: 'ai_with_shah' },
+    { src: './media/ia-40.mp4', poster: './media/ia-40-poster.jpg', by: 'syedabuthahir6' },
+    { src: './media/ia-37.mp4', poster: './media/ia-37-poster.jpg', by: 'amcurry3tx' },
+    { src: './media/ia-18.mp4', poster: './media/ia-18-poster.jpg', by: '朱jacksen' },
+  ],
+  voice: [{ label: URDU.sample.label, src: URDU.sample.src, answer: URDU.sample.text, rtl: true }, ...VOICE.tracks],
+  music: [
+    { id: '1862ad59-8264-43ff-97b3-a95161598ef7', t: 'Mani La Nga' },
+    { id: '29817a02-e552-4f0a-94ab-a48d3699b4b5', t: 'Leaving me' },
+    { id: '0cb4dcee-8e29-4c9f-9568-a0b090ef580b', t: 'Something Lived in the Pause' },
+  ],
+}
+
+function Samples({ id }) {
+  const list = SAMPLES[id]
   if (id === 'image') return (
-    <svg viewBox="0 0 120 96" className="cr-glyph cr-g-image" aria-hidden="true">
-      <rect x="6" y="6" width="108" height="84" rx="10" />
-      <circle className="cr-sun" cx="82" cy="34" r="11" />
-      <path d="M6 78 L42 44 L66 66 L82 54 L114 82" />
-    </svg>
-  )
-  if (id === 'video') return (
-    <div className="cr-glyph cr-g-video" aria-hidden="true">
-      <span className="cr-scan" />
-      <svg viewBox="0 0 120 96"><rect x="6" y="6" width="108" height="84" rx="10" /><path className="cr-play" d="M50 32 L78 48 L50 64 Z" /></svg>
+    <div className="cr-samples cr-s-image">
+      {list.map((s) => <figure key={s.src}><img src={s.src} alt="AI-generated image" loading="lazy" /><figcaption>@{s.by} · {IA}</figcaption></figure>)}
     </div>
   )
-  const bars = id === 'voice' ? 13 : 6
+  if (id === 'video') return (
+    <div className="cr-samples cr-s-video">
+      {list.map((s) => <figure key={s.src}><video src={s.src} poster={s.poster} controls preload="none" playsInline /><figcaption>@{s.by} · {IA}</figcaption></figure>)}
+    </div>
+  )
+  if (id === 'voice') return (
+    <div className="cr-samples cr-s-voice">
+      {list.map((s) => (
+        <div key={s.src} className="cr-clip">
+          <strong>{s.label}</strong>
+          <audio src={s.src} controls preload="none" />
+          <span className="muted" dir={s.rtl ? 'rtl' : undefined}>{s.answer}</span>
+        </div>
+      ))}
+    </div>
+  )
   return (
-    <div className={`cr-glyph cr-bars cr-g-${id}`} aria-hidden="true">
-      {Array.from({ length: bars }, (_, i) => <i key={i} style={{ animationDelay: `${(i * 137) % 900}ms` }} />)}
+    <div className="cr-samples cr-s-music">
+      {list.map((s) => <iframe key={s.id} src={`https://suno.com/embed/${s.id}`} title={`${s.t}, made with Suno`} loading="lazy" allow="autoplay; encrypted-media" />)}
     </div>
   )
 }
@@ -46,21 +79,39 @@ function Mediums() {
         ))}
       </div>
       <div id="cr-medium-panel" role="tabpanel" aria-labelledby={`cr-tab-${m.id}`} className="cr-panel" key={m.id}>
-        <Glyph id={m.id} />
         <div className="cr-panel-body">
           <h3>{m.t}</h3>
-          <p className="muted">{m.d}</p>
+          <p className="muted">{m.d} Every sample here was made by AI.</p>
           <div className="cr-tools">
             {m.tools.map((t) => <a key={t.name} className="cr-tool" href={t.url} target="_blank" rel="noreferrer">{t.name} <span aria-hidden="true">↗</span></a>)}
           </div>
-          <p className="cr-tip"><span className="sub-k">Tip</span>{m.tip}</p>
         </div>
+        <Samples id={m.id} />
       </div>
     </Reveal>
   )
 }
 
-// ── 2. image prompt anatomy ──
+// ── 2. the spaghetti test: how fast video models improved ──
+function Spaghetti() {
+  const s = SPAGHETTI
+  return (
+    <div>
+      <SubHead k={s.k} title={s.title} sub={s.sub} />
+      <Reveal className="cr-spag">
+        {[s.left, s.right].map((v) => (
+          <figure key={v.id}>
+            <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0${v.mute ? '&mute=1' : ''}`} title={`Will Smith eating spaghetti, ${v.tag}`} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+            <figcaption><strong>{v.tag}</strong><span className="muted">{v.d}</span></figcaption>
+          </figure>
+        ))}
+      </Reveal>
+      <p className="cr-code-note">{s.note}</p>
+    </div>
+  )
+}
+
+// ── 3. image prompt anatomy ──
 // Layer order matches CREATE.image.parts: subject, setting, style, lighting, composition, format.
 function Picture({ act }) {
   const l = (i) => `cr-l ${act === i ? 'on' : ''}`
@@ -134,113 +185,10 @@ function Anatomy() {
   )
 }
 
-// ── 3. poster exercise ──
-// One two-colour scheme per palette, in CREATE.posterBuilder.palettes order.
-const SCHEMES = [
-  { bg: '#0b0b0b', fg: '#ff4fa3', sw: 'linear-gradient(135deg,#ff4fa3 50%,#0b0b0b 50%)' },
-  { bg: '#1f5cff', fg: '#ffffff', sw: 'linear-gradient(135deg,#1f5cff 50%,#ffffff 50%)' },
-  { bg: '#0f3b1e', fg: '#b6f24a', sw: 'linear-gradient(135deg,#b6f24a 50%,#0f3b1e 50%)' },
-  { bg: '#3b1665', fg: '#ff8a3d', sw: 'linear-gradient(135deg,#ff8a3d 50%,#3b1665 50%)' },
-  { bg: '#f2f2ef', fg: '#0b0b0b', sw: 'linear-gradient(135deg,#0b0b0b 50%,#f2f2ef 50%)' },
-]
-
-function Poster() {
-  const pb = CREATE.posterBuilder
-  const [values, setValues] = useLocal('create-poster', {})
-  const [style, setStyle] = useLocal('create-poster-style', pb.styles[0])
-  const [palette, setPalette] = useLocal('create-poster-palette', pb.palettes[0])
-  const v = withFallback(pb.fields, values)
-  const text = fill(pb.template, { ...v, style: style.toLowerCase(), palette: palette.toLowerCase() })
-  const s = SCHEMES[Math.max(0, pb.palettes.indexOf(palette))]
-  const si = Math.max(0, pb.styles.indexOf(style))
-  return (
-    <div className="cr-poster-wrap">
-      <Activity k={pb.k} title={pb.title}><p className="cr-intro muted">{pb.intro}</p></Activity>
-      <Reveal className="cr-steps">
-        {pb.steps.map((st, i) => (
-          <div key={st.t} className="card cr-step">
-            <span className="cr-step-n">{String(i + 1).padStart(2, '0')}</span>
-            <h4>{st.t}</h4>
-            <p>{st.d}</p>
-            <span className="cr-step-m">{st.m}</span>
-          </div>
-        ))}
-      </Reveal>
-      <Reveal className="cr-builder">
-        <div className="cr-builder-form">
-          <div className="fields">
-            {pb.fields.map((f) => (
-              <Field key={f.id} label={f.label} placeholder={f.ph} value={values[f.id]} onChange={(x) => setValues({ ...values, [f.id]: x })} />
-            ))}
-          </div>
-          <Chips label="Style" options={pb.styles} value={style} onChange={setStyle} />
-          <div className="chips cr-pal" role="group" aria-label="Palette">
-            <span className="field-label">Palette</span>
-            <div className="chips-row">
-              {pb.palettes.map((o, i) => (
-                <button type="button" key={o} className={`chip ${o === palette ? 'on' : ''}`} aria-pressed={o === palette} onClick={() => setPalette(o)}>
-                  <i style={{ background: SCHEMES[i].sw }} />{o}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className={`cr-poster cr-ps-${si}`} style={{ '--p-bg': s.bg, '--p-fg': s.fg }} aria-label="Poster preview" role="img">
-          <span className="cr-poster-ev">{v.event}</span>
-          <strong className="cr-poster-h">{v.headline}</strong>
-          <span className="cr-poster-art" aria-hidden="true"><i /><i /><i /></span>
-          <span className="cr-poster-sub">{v.subject}</span>
-          <span className="cr-poster-d">{v.details}</span>
-        </div>
-      </Reveal>
-      <Reveal><PromptOut text={text} /></Reveal>
-      <Reveal className="cr-fixes">
-        <div className="sub-k">Then fix it</div>
-        {pb.fixes.map((f) => {
-          const t = fill(f, { headline: v.headline })
-          return <div key={f} className="cr-fix"><span>{t}</span><CopyButton text={t} /></div>
-        })}
-      </Reveal>
-    </div>
-  )
-}
-
-// ── 4. video ──
-function Video() {
-  const { video } = CREATE
-  const joined = video.parts.map((p) => p.ex).join(', ') + '.'
-  return (
-    <div>
-      <SubHead k={video.k} title={video.title} sub={video.sub} />
-      <Reveal className="cr-shot">
-        <div className="cr-shot-row">
-          {video.parts.map((p, i) => (
-            <span key={p.t} className="cr-shot-part">
-              <span className="sub-k">{p.t}</span>
-              <span className="cr-shot-ex">{p.ex}{i < video.parts.length - 1 ? ',' : '.'}</span>
-            </span>
-          ))}
-        </div>
-        <CopyButton text={joined} label="Copy prompt" />
-      </Reveal>
-      <Reveal as="ol" className="cr-flow">
-        {video.workflow.map((w, i) => (
-          <li key={w.t} className="card cr-flow-step">
-            <span className="cr-step-n">{String(i + 1).padStart(2, '0')}</span>
-            <h4>{w.t}</h4>
-            <p>{w.d}</p>
-          </li>
-        ))}
-      </Reveal>
-    </div>
-  )
-}
-
-// ── 5. the code insight ──
+// ── 4. the code insight ──
 function Code() {
   const { code } = CREATE
   const stages = code.rule.split('→').map((x) => x.trim())
-  const last = code.items.length - 1
   return (
     <section className="cr-code" aria-labelledby="cr-code-title">
       <Reveal>
@@ -256,18 +204,6 @@ function Code() {
           </span>
         ))}
       </Reveal>
-      <Reveal className="cr-items">
-        {code.items.map((it, i) => (
-          <div key={it.t} className={`cr-item ${i === last ? 'cr-item-alt' : ''}`}>
-            <span className="cr-item-icon" aria-hidden="true">{i === last ? '◎' : '</>'}</span>
-            <h4>{it.t}</h4>
-            <p className="cr-item-how">{it.how}</p>
-            <blockquote>“{it.ask}”</blockquote>
-            <CopyButton text={it.ask} />
-          </div>
-        ))}
-      </Reveal>
-      <Reveal as="p" className="cr-code-note">{code.note}</Reveal>
     </section>
   )
 }
@@ -287,9 +223,8 @@ export default function ModuleCreate() {
     <Module module={MODULES.find((m) => m.id === 'create')}>
       <Statement lines={CREATE.statement} />
       <Mediums />
+      <Spaghetti />
       <Anatomy />
-      <Poster />
-      <Video />
       <Code />
       <Rules />
     </Module>

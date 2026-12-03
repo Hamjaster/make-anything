@@ -5,44 +5,6 @@ import '../styles/wisely.css'
 
 const LIGHTS = ['green', 'yellow', 'red']
 
-function Sort() {
-  const s = WISELY.sort
-  const [votes, setVotes] = useLocal('wisely-votes', {})
-  const matched = s.cards.filter((c, i) => votes[i] === c.v).length
-  return (
-    <div>
-      <SubHead k={s.k} title={s.title} sub={s.sub} />
-      <div className="ws-score">
-        <span><b>{matched}</b> of {s.cards.length} matched</span>
-        {Object.keys(votes).length > 0 && <button type="button" className="copy-btn" onClick={() => setVotes({})}>Reset</button>}
-      </div>
-      <div className="ws-cards">
-        {s.cards.map((c, i) => {
-          const mine = votes[i]
-          return (
-            <Reveal key={c.s} delay={(i % 2) * 80} className={`ws-card ${mine ? `done ws-${c.v}` : ''}`}>
-              <p className="ws-s">{c.s}</p>
-              <div className="ws-votes" role="group" aria-label="Your vote">
-                {LIGHTS.map((l) => (
-                  <button key={l} type="button" className={`ws-vote ws-${l} ${mine === l ? 'on' : ''}`} aria-pressed={mine === l}
-                    onClick={() => setVotes({ ...votes, [i]: l })}>
-                    <i aria-hidden="true" />{s.labels[l]}
-                  </button>
-                ))}
-              </div>
-              {mine && (
-                <div className="ws-verdict" aria-live="polite">
-                  <div className="ws-verdict-k"><i aria-hidden="true" />{s.labels[c.v]}<span>{mine === c.v ? 'You matched' : `You said: ${s.labels[mine]}`}</span></div>
-                  <p>{c.why}</p>
-                </div>
-              )}
-            </Reveal>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
 
 function Tutor() {
   const t = WISELY.tutor
@@ -101,7 +63,6 @@ export default function ModuleWisely() {
   return (
     <Module module={MODULES.find((m) => m.id === 'wisely')}>
       <Statement lines={WISELY.statement} />
-      <Sort />
       <div>
         <SubHead k={rules.k} title={rules.title} />
         <div className="ws-rules">
