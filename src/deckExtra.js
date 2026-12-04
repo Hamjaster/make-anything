@@ -188,7 +188,7 @@ export const SHOWCASE = {
   title: 'Real apps. Real users. Built by people your age.',
   sub: 'None of these teams wrote the code the old way. Each card says who reported the number, so trust the sourced ones more.',
   items: [
-    { app: 'Quicktables', what: 'Turns messy data into clean tables. Built on Lovable in two months.', who: 'Two 20-year-olds, Sweden', money: '$120k in sales', src: 'Reported by Forbes', tool: 'Lovable', url: 'https://quicktables.info/', wide: './media/app-quicktables.png' },
+    { app: 'Quicktables', what: 'A growth system for restaurants: online ordering and bookings. Built on Lovable in two months.', who: 'Two 20-year-olds, Sweden', money: '$120k in sales', src: 'Reported by Forbes', tool: 'Lovable', url: 'https://quicktables.info/', wide: './media/app-quicktables.jpg' },
     { app: 'Vugola', what: 'An AI video editor for creators. About 130,000 users.', who: 'Vadim Strizheus, 19', money: '$11.2k a month', src: 'Self-reported', tool: 'Lovable, then coding agents', url: 'https://www.vugolaai.com/', wide: './media/app-vugola.jpg' },
     { app: 'ToneAdapt', what: 'Matches any song’s guitar tone to the gear you own.', who: 'Kyan Santiago-Calling, 21', money: 'About $25k a month', src: 'Self-reported', tool: 'Cursor and Claude', url: 'https://toneadapt.com/', wide: './media/app-toneadapt.jpg' },
     { app: 'Wrestle AI', what: 'Films your wrestling and coaches you. 4.8 stars from 2,900 ratings.', who: 'George Lampropoulos, 18', money: '$23k a month', src: 'Self-reported, via Rork', tool: 'Rork and ChatGPT', url: 'https://apps.apple.com/us/app/wrestle-ai/id6751189075', icon: './media/app-wrestle-icon.jpg', shots: ['./media/app-wrestle-1.jpg', './media/app-wrestle-2.jpg'] },
@@ -202,10 +202,10 @@ export const BUILDERS = {
   title: 'Young builders, real numbers',
   sub: 'Every figure says who reported it. Believe the sourced ones more.',
   items: [
-    { who: 'Two 20-year-olds, Sweden', app: 'Quicktables', what: 'Built on Lovable in two months.', money: '$120k in sales', src: 'Reported by Forbes' },
-    { who: 'George Lampropoulos, 18', app: 'Wrestle AI', what: 'No coding background. Built with Rork and ChatGPT.', money: '$23k a month', src: 'Self-reported, via Rork' },
-    { who: 'Eli, 14, and Harris, 17', app: 'Hockey AI', what: 'Two brothers and an app for their own sport.', money: '$555 a month', src: 'Self-reported, via Rork' },
-    { who: 'Vadim Strizheus, 19', app: 'Vugola', what: 'Started on Lovable with no coding experience, then moved to coding agents.', money: '$11.2k a month', src: 'Self-reported, in an interview' },
+    { who: 'Two 20-year-olds, Sweden', app: 'Quicktables', what: 'Built on Lovable in two months.', shots: ['./media/app-quicktables.jpg'], money: '$120k in sales', src: 'Reported by Forbes' },
+    { who: 'George Lampropoulos, 18', app: 'Wrestle AI', what: 'No coding background. Built with Rork and ChatGPT.', shots: ['./media/app-wrestle-1.jpg', './media/app-wrestle-2.jpg'], money: '$23k a month', src: 'Self-reported, via Rork' },
+    { who: 'Eli, 14, and Harris, 17', app: 'Hockey AI', what: 'Two brothers and an app for their own sport.', shots: ['./media/app-hockey-1.jpg', './media/app-hockey-2.jpg'], money: '$555 a month', src: 'Self-reported, via Rork' },
+    { who: 'Vadim Strizheus, 19', app: 'Vugola', what: 'Started on Lovable with no coding experience, then moved to coding agents.', shots: ['./media/app-vugola.jpg'], money: '$11.2k a month', src: 'Self-reported, in an interview' },
   ],
   bonus: [
     { k: 'Not vibe coded, but worth knowing', t: 'Cal AI', d: 'Started by teenagers who could already code. Bought by MyFitnessPal in March 2026, with more than $30 million a year in revenue (TechCrunch).' },

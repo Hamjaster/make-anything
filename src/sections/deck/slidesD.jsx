@@ -539,7 +539,16 @@ export function Stories({ b }) {
           )
         })}
       </div>
-      <div className="dd-bonus">
+      {b < 1 && (
+        <div className="dd-shots">
+          {s.items.map((x, n) => (
+            <div key={x.app} className={`dd-shot mo-rise ${x.shots.length > 1 ? 'is-phones' : ''}`} style={{ '--i': start + 8 + n * 1.5 }}>
+              {x.shots.map((src) => <img key={src} src={src} alt={`${x.app} interface`} />)}
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="dd-bonus" hidden={b < 1}>
         {b >= 1 && (
           <>
             {s.bonus.map((x, n) => (
